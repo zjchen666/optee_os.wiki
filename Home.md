@@ -1,4 +1,4 @@
-Welcome to the optee_os!
+# Welcome to the optee_os!
 
 ## Build:
 ### QEMU ARM V7 (no BL31)
