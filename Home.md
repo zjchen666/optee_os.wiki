@@ -35,5 +35,5 @@ $ make all run
 $ make -f qemu_v8.mk run-only  
 (qemu) c
 
-#### rebuild ATF.
+### Build ATF.
 $ make arm-tf DEBUG=1
