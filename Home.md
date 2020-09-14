@@ -1,6 +1,6 @@
 # Hello OPTEE OS!
 
-## Build:
+## How To Make OPTEE QEMU Build:
 ### QEMU ARM V7 (no BL31)
 https://www.op-tee.org/docs/qemu/  
 Ubuntu 18.04
