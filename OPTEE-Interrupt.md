@@ -1,4 +1,4 @@
-### 中断的处理
+### 谁来处理中断?
 **secure interrupt**   
 * 如果CPU在secure world, 直接被Optee OS处理.
 * 如果CPU在normal world, trap到 ATF 转发 Optee OS 处理.
@@ -6,3 +6,24 @@
 **non-secure interrupt**   
 * 如果CPU在secure world, trap到 Optee OS, 转发nornal world 处理.
 * 如果CPU在normal world, 直接被normal world OS 处理.
+
+### 哪里配置中断向量?
+Monitor的 中断向量寄存器:   
+VBAR_EL3 in AArch64 and MVBAR in Armv7-A/AArch32. Secure 状态标识位 SCR_NS.
+
+secure world 和 Non secure world 的中断向量寄存器:  
+VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.
+HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
+
+### 中断怎么转发?
+中断路由由 SCR 寄存器来控制
+
+**normal world 的中断路由:**  
+secure interrupts trap to the Monitor that will forward to optee_os. 注意: secure 中断直接monitor的interrupt vector.  
+non-secure interrupts to the executing world exception vector.
+
+**secure world 的中断路由:**  
+secure and non-secure interrupts to the executing optee_os exception vector. optee_os shall forward the non-secure interrupts to the normal  
+world. Optee_os non-secure interrupts are always trapped in the state vector of the executing world.   
+This is reflected by a static value of SCR_(IRQ|FIQ).  
+
