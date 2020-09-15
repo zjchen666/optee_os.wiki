@@ -1,6 +1,6 @@
 ### 1. 中断的类型:
-    本地及外部中断(Native and foreign interrupts)?
-    IRQ 和 FIQ.
+*   本地及外部中断(Native and foreign interrupts)?
+*   IRQ 和 FIQ.
 
 ### 2. 谁来处理中断?
 **secure interrupt**   
