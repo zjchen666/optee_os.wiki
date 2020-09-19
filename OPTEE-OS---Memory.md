@@ -4,7 +4,7 @@
 
 **Temp stack** (small ~1KB)  
  bound to the CPU. 
-Used when transitioning from one state to another. Interrupts are always disabled when using this stack, aborts are fatal when using the temp stack.
+Used when transitioning from one state to another. Interrupts are always disabled when using this stack, aborts are fatal when using the temp stack.  
 **Abort stack** (medium ~2KB)  
 bound to the CPU. 
 Used when trapping a data or pre-fetch abort. 
