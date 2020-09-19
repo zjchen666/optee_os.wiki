@@ -13,3 +13,8 @@ Aborts 从kernel来, pager使用这个stack做页面申请的处理.
 **Thread stack** (large ~8KB)  
 not bound to the CPU instead used by the current thread/task. 
 Interrupts are usually enabled when using this stack.
+
+**Register**  
+SPSEL  
+0b0 - Use SP_EL0 at all Exception levels.  
+0b1 - Use SP_ELx for Exception level ELx.  
