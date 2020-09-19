@@ -43,3 +43,5 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
     - trusted thread 代码(core/arch/arm/kernel/thread.c)   
     - SMC request 执行完毕后释放线程 返回entry stack.只有在thread 执行的时候开中断.其他情况都关中断.   
     - 只要在entry stack上的时候, 中断都是关闭的. standard SMC返回normal world之前也要从thread 切换回 entry stack.  
+
+![](https://github.com/zjchen666/optee_os/blob/master/tee_invoke.png)
