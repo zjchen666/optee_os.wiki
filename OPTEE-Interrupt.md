@@ -31,6 +31,10 @@ secure and non-secure interrupts to the executing optee_os exception vector. opt
 world. Optee_os non-secure interrupts are always trapped in the state vector of the executing world.   
 This is reflected by a static value of SCR_(IRQ|FIQ).  
 
+### EL3 状态如何处理中断?  
+ - 进入ATF 以后, FIQ 关闭.  
+ - IRQ 怎么处理?  
+
 ## User Case:
 ### 1. normal world 进入 secure world
 **进入和退出Trusted OS:**  
