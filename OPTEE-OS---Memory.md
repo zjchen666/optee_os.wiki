@@ -18,3 +18,11 @@ Interrupts are usually enabled when using this stack.
 SPSEL  
 0b0 - Use SP_EL0 at all Exception levels.  
 0b1 - Use SP_ELx for Exception level ELx.  
+
+**Boot**- temp stack
+
+**Entered from Normal world:**
+For fast calls, temp stack is the only stack used.   
+For normal calls, thread stack.  
+**Exit to Normal World:**   
+temp stack
