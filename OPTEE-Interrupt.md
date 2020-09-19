@@ -31,3 +31,15 @@ secure and non-secure interrupts to the executing optee_os exception vector. opt
 world. Optee_os non-secure interrupts are always trapped in the state vector of the executing world.   
 This is reflected by a static value of SCR_(IRQ|FIQ).  
 
+## User Case:
+### 1. normal world 进入 secure world
+**进入和退出Trusted OS:**  
+    - 每个 CPU 使用一个独立的entry stack 同时block  IRQ 和 FIQ.   
+    - SMCs call分为 fast SMC 和 standard SMC 两种.  
+**Fast SMCs**   
+    - optee_os 执行在 entry stack上, 中断关闭直到返回 normal world.    
+**Standard SMCs**   
+    - optee_os 执行时中断不关闭.执行在trusted thread上. 如果外部中断(from normal world)发生. 上下文保存在 trusted thread 上.  
+    - trusted thread 代码(core/arch/arm/kernel/thread.c)   
+    - SMC request 执行完毕后释放线程 返回entry stack.只有在thread 执行的时候开中断.其他情况都关中断.   
+    - 只要在entry stack上的时候, 中断都是关闭的. standard SMC返回normal world之前也要从thread 切换回 entry stack.  
