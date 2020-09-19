@@ -49,12 +49,7 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
 
 ### 2. 处理normal world的 non secure 中断:
 
-This section uses the Arm GICv1/v2 conventions: IRQ signals non-secure interrupts while FIQ signals secure interrupts. On a GICv3 configuration, one should exchange IRQ and FIQ in this section.
-
-Forward a Foreign Interrupt from Secure World to Normal World
-
-When an IRQ is received in secure world as an IRQ exception then secure world:
-**当secure world收到IRQ**
+**当secure world收到IRQ**  
   - 进入optee OS的 IRQ handler
   - 保存 trusted thread的上下文
   - Disable 中断.
@@ -64,4 +59,6 @@ When an IRQ is received in secure world as an IRQ exception then secure world:
   - Normal world处理完毕后, 发SMC回ATF.
   - ATF 恢复 secure world 上下文 切换回secure world. Optee 从IRQ handler 返回.
 
-![](https://github.com/zjchen666/optee_os/blob/master/irq.png)
+![](https://github.com/zjchen666/optee_os/blob/master/irq.png)  
+**当normal world收到IRQ**  
+  - normal world OS 直接处理  
