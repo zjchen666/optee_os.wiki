@@ -32,8 +32,11 @@ world. Optee_os non-secure interrupts are always trapped in the state vector of 
 This is reflected by a static value of SCR_(IRQ|FIQ).  
 
 ### EL3 状态如何处理中断?  
- - 进入ATF 以后, FIQ 关闭.  
- - IRQ 怎么处理?  
+ - 进入ATF 以后, IRQ & FIQ 关闭.  
+ - Normal world的FIQ 由EL3处理.
+
+### 注意事项 
+ - 要区分: FIQ/IRQ 以及 Fast SMC/Standard SMC  
 
 ## User Case:
 ### 1. normal world 进入 secure world
