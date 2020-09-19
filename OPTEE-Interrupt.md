@@ -70,7 +70,7 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
 ### 处理 FIQ  
 
 **normal world 收到 FIQ**  
- - 进入 EL3 ATF, 关 IRQ和FIQ.
+ - 进入 EL3 ATF 向量表, 关IRQ和FIQ.
  - 保存 normal world context 恢复 secure world context from last secure world exit (which will have IRQ and FIQ blocked)
  - Clears SCR_FIQ when clearing SCR_NS, EL3 不处理FIQ.
  - 返回secure world , optee OS vector table处理FIQ.
@@ -79,3 +79,6 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
 
 **Secure World 收到 FIQ**  
  - Secure world 直接处理  
+
+![](https://github.com/zjchen666/optee_os/blob/master/fiq.png)
+![](https://github.com/zjchen666/optee_os/blob/master/irq_fiq.png)
