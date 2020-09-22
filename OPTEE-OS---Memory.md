@@ -26,3 +26,6 @@ For fast calls, temp stack is the only stack used.
 For normal calls, thread stack.  
 **Exit to Normal World:**   
 temp stack
+
+## code 分析:  
+ stack 的定义: ./core/arch/arm/kernel/thread.c   
