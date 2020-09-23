@@ -36,4 +36,7 @@ $ make -f qemu_v8.mk run-only
 (qemu) c
 
 ### Build ATF.
-$ make arm-tf DEBUG=1
+``` $ make arm-tf DEBUG=1 ```
+
+### Build Optee OS
+``` $ make optee-os ```
