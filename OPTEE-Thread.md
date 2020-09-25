@@ -23,3 +23,4 @@
 ## Thread Context
 ## TA loading
 ## 系统调用 
+**Where?** core/arch/arm/tee/arch_svc.c  
