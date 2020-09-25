@@ -7,4 +7,17 @@
 >     fast call entry - vector_fast_smc_entry
 
 ## RPC
-**有那些RPC类型?**
+**有那些RPC类型?**  
+    1. share memory alloc/free  
+    2. Foreign interrupt  
+    3. function:  
+        - get_time  
+        - wait_queue    
+        - suspend  
+        - share memory alloc/free(和1的区别?)  
+        - supplicant command 
+  
+**谁来handle?** optee driver(optee/rpc.c)  
+
+## Create/resume Thread
+## Thread Context
