@@ -3,8 +3,8 @@
 **Caller?** : ATF -> Opteed_main.c -> optee_vector_table.  
 **How does caller get it?** : OPTEE SPD 第一次进入OPTEE后,返回 thread_vector_table给ATF (entry_64.S)  
 **Entry**:  
->     std call entry - vector_std_smc_entry
->     fast call entry - vector_fast_smc_entry
+        1. std call entry(thread_optee_smc_a64.S) - vector_std_smc_entry 通过 thread_exit() thread_rpc() return to ATF.  
+        2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
 
 ## RPC
 **有那些RPC类型?**  
