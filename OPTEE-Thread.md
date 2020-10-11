@@ -1,11 +1,20 @@
 ## Optee OS Entry Points
 **Where?**:  thread_optee_smc_a64.S  
-**Caller?** : ATF -> Opteed_main.c -> optee_vector_table.  
+**Caller?** : ATF -> Opteed_main.c -> optee_vector_table(entry_64.S).  
 **How does caller get it?** : OPTEE SPD 第一次进入OPTEE后,返回 thread_vector_table给ATF (entry_64.S)  
 **Entry**:  
-        1. std call entry(thread_optee_smc_a64.S) - vector_std_smc_entry 通过 thread_exit() thread_rpc() return to ATF.  
+        1. std call entry(thread_optee_smc_a64.S) - vector_std_smc_entry 通过 thread_exit() thread_rpc() return to ATF.
+> ---> vector_std_smc_entry -> thread_handle_std_smc (thread_optee_smc.c)      
+> >  ----> thread_resume_from_rpc()(thread.c)   
+> > > --------> thread_resume(entry_64.S)  
+
+> > ----> thread_alloc_and_run()(thread.c)  
+> > >  --------> thread_resume(entry_64.S) 
+
         2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
 
+
+             
 ## RPC
 **有那些RPC类型?**  
     1. share memory alloc/free  
