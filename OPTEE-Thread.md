@@ -32,4 +32,7 @@
 ## Thread Context
 ## TA loading
 ## 系统调用 
-**Where?** core/arch/arm/tee/arch_svc.c  
+**Where?** 
+ >  user_ta_handle_svc(core/arch/arm/tee/arch_svc.c)  
+ > > tee_svc_do_call (arch_svc_a64.S)
+
