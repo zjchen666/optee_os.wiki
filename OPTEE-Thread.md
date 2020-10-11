@@ -6,12 +6,12 @@
         1. std call entry(thread_optee_smc_a64.S) - vector_std_smc_entry 通过 thread_exit() thread_rpc() return to ATF.
 > ---> vector_std_smc_entry -> thread_handle_std_smc (thread_optee_smc.c)      
 > >  ----> thread_resume_from_rpc()(thread.c)   
-> > > --------> thread_resume(entry_64.S)  
+> > > --------> thread_resume(thread_a64.S)  
 
 > > ----> thread_alloc_and_run()(thread.c)  
-> > >  --------> thread_resume(entry_64.S) 
+> > >  --------> thread_resume(thread_a64.S) 
 
-        2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
+2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
 
 
              
