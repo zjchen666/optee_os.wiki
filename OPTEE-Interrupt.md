@@ -80,12 +80,12 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
  - 中断向量返回OPTEE OS. 
  - OPTEE OS issue SMC 返回normal world
 
-![](https://github.com/zjchen666/optee_os/blob/master/irq_fiq.png)  
+**Normal world 收到 FIQ** 
+![](https://github.com/zjchen666/optee_os/blob/master/fiq.png)  
+
 **Normal 执行 IRQ时收到 FIQ**  
+![](https://github.com/zjchen666/optee_os/blob/master/irq_fiq.png)  
 
 **b.Secure World 收到 FIQ**  
- - Secure world 直接处理  
-
-![](https://github.com/zjchen666/optee_os/blob/master/fiq.png)  
-**Normal world 收到 FIQ**  
+ - Secure world 直接处理   
 
