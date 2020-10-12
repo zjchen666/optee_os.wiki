@@ -54,7 +54,7 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
 ![](https://github.com/zjchen666/optee_os/blob/master/tee_invoke.png)
 
 
-### 2. 处理 non secure 中断:
+### 2. secure world执行时处理 non secure 中断:
 
 **当secure world收到IRQ**  
   - 进入optee OS的 IRQ handler
