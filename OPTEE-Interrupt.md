@@ -39,7 +39,7 @@ This is reflected by a static value of SCR_(IRQ|FIQ).
  - 要区分: FIQ/IRQ 以及 Fast SMC/Standard SMC(SMC 是同步异常, FIQ/IRQ是中断异常)  ???
 
 ## User Case:
-### 1. normal world 进入 secure world
+### 1. normal world 发送 SMC 请求, secure world 处理并返回
 **进入和退出Trusted OS:**  
     - 每个 CPU 使用一个独立的entry stack 同时block  IRQ 和 FIQ.   
     - SMCs call分为 fast SMC 和 standard SMC 两种.  
