@@ -1,7 +1,7 @@
 ## Optee OS Entry Points
 **Where?**:  
     1. First Time entry. _start in entry_a64.S   
-    2. runtime entry. thread_optee_smc_a64.S    
+    2. runtime entry. thread_vector_table in thread_optee_smc_a64.S    
 **Caller?** : ATF -> Opteed_main.c -> optee_vector_table(entry_a64.S).  
 
 **How does caller get it?** :   
@@ -17,7 +17,7 @@
 > > >  --------> thread_resume(thread_a64.S) 
 
 2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
-
+    >> ------> entry_fast.c
 
              
 ## RPC
@@ -41,3 +41,25 @@
  >  user_ta_handle_svc(core/arch/arm/tee/arch_svc.c)  
  > > tee_svc_do_call (arch_svc_a64.S)
 
+## thread context:
+```cpp
+struct thread_ctx {
+	struct thread_ctx_regs regs;
+	enum thread_state state;
+	vaddr_t stack_va_end;
+	uint32_t flags;
+	struct core_mmu_user_map user_map;
+	bool have_user_map;
+#ifdef ARM64
+	vaddr_t kern_sp;	/* Saved kernel SP during user TA execution */
+#endif
+#ifdef CFG_WITH_VFP
+	struct thread_vfp_state vfp_state;
+#endif
+	void *rpc_arg;
+	struct mobj *rpc_mobj;
+	struct thread_shm_cache shm_cache;
+	struct thread_specific_data tsd;
+};
+#endif /*__ASSEMBLER__*/
+```
