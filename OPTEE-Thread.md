@@ -1,8 +1,11 @@
 ## Optee OS Entry Points
-**Where?**:  thread_optee_smc_a64.S  
-**Caller?** : ATF -> Opteed_main.c -> optee_vector_table(entry_64.S).  
+**Where?**:  
+    1. First Time entry. _start in entry_a64.S   
+    2. runtime entry. thread_optee_smc_a64.S    
+**Caller?** : ATF -> Opteed_main.c -> optee_vector_table(entry_a64.S).  
+
 **How does caller get it?** :   
-    1. OPTEE SPD 第一次进入OPTEE后,返回 thread_vector_table给ATF (entry_64.S), ATF 把地址存到 optee_vector_table里.  
+    1. OPTEE SPD 第一次进入OPTEE后,返回 thread_vector_table给ATF (entry_a64.S), ATF 把地址存到 optee_vector_table里.  
     2. 每次ATF返回Optee OS时,设置对应的entry到 el3_lr 寄存器里.                        
 **Entry**:  
         1. std call entry(thread_optee_smc_a64.S) - vector_std_smc_entry 通过 thread_exit() thread_rpc() return to ATF.
