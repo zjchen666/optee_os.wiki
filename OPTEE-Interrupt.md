@@ -20,7 +20,9 @@ VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.
 HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
 
 ### 4. 中断怎么转发?
-中断路由由 SCR 寄存器来控制
+中断路由由 SCR_EL3 and HCR_EL2 寄存器来控制
+* SCR_EL3(FIQ/IRQ). 
+* HCR_EL2(FMO/IMO). 
 
 **normal world 的中断路由:**  
 secure interrupts trap to the Monitor that will forward to optee_os. 注意: secure 中断直接monitor的interrupt vector.  
