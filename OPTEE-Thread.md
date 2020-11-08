@@ -41,6 +41,8 @@
  >  user_ta_handle_svc(core/arch/arm/tee/arch_svc.c)  
  > > tee_svc_do_call (arch_svc_a64.S)
 
+**OS 怎么知道是哪个进程call的系统调用？**   
+A kernel system call executes within the context of the calling process, just at a different privilege level and with different support infrastructure. The Linux kernel has a per-CPU variable which tracks the current process, current_task; it uses that whenever it needs to know what the current process is. On a given CPU, the current task only changes when the scheduler decides, and the context switch takes care to save all the necessary information so that the kernel can keep track of what’s happening where.
 ## thread context:
 ```cpp
 struct thread_ctx {
