@@ -19,6 +19,8 @@ secure world 和 Non secure world 的中断向量寄存器:
 VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.  
 HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
 
+**entry_a64.S**
+reset_vect_table
 
 ### 4. 中断怎么转发?
 中断路由由 SCR_EL3 and HCR_EL2 寄存器来控制
