@@ -21,7 +21,7 @@ HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
 
 **中断向量表初始化**
 1. entry_a64.S reset_vect_table (empty)
-2. thread_a64.S thread_init_vbr (real)
+2. thread_a64.S thread_init_vbr->elx_irq (real)
 
 ### 4. 中断怎么转发?
 中断路由由 SCR_EL3 and HCR_EL2 寄存器来控制
