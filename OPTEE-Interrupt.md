@@ -16,8 +16,9 @@ Monitor的 中断向量寄存器:
 VBAR_EL3 in AArch64 and MVBAR in Armv7-A/AArch32. Secure 状态标识位 SCR_NS.
 
 secure world 和 Non secure world 的中断向量寄存器:  
-VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.
+VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.  
 HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
+
 
 ### 4. 中断怎么转发?
 中断路由由 SCR_EL3 and HCR_EL2 寄存器来控制
