@@ -19,11 +19,12 @@ secure world 和 Non secure world 的中断向量寄存器:
 VBAR_EL2 or VBAR_EL1 non-secure or VBAR_EL1 secure for AArch64.  
 HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
 
-**中断向量表初始化**
-1. entry_a64.S reset_vect_table (empty)
-2. thread_a64.S thread_init_vbr->elx_irq (real)
+### 4. 中断向量表初始化  
+1. entry_a64.S reset_vect_table (empty exception vector)
+2. thread_a64.S thread_init_vbr->elx_irq (real exception vector)  
+3. thread_spmc_a64.S thread_forign_init_exit (return to ATF)
 
-### 4. 中断怎么转发?
+### 5. 中断怎么转发?
 中断路由由 SCR_EL3 and HCR_EL2 寄存器来控制
 * SCR_EL3(FIQ/IRQ). 
 * HCR_EL2(FMO/IMO). 
