@@ -43,6 +43,8 @@ OP-TEE 使用1级转换表,
  - 页表使用cache来管理 pgt_alloc()/pgt_free()  
  - 转换表用memory pool管理, 数量有限, 分配时需要等待.
 
+### Identity map  
+
 ### 页表缓存的配置.
  - 静态分配 (CFG_WITH_PAGER=n)
 This is the easiest configuration. All page tables are statically allocated in the .nozi.pgt_cache section. pgt_alloc() allocates tables from the free-list and pgt_free() returns the tables directly to the free-list.
