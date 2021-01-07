@@ -48,3 +48,6 @@ $ make -f qemu_v8.mk run-only
 ### Build TA
     cd ta folder  
 ``` make  CROSS_COMPILE=arm-linux-gnueabi- PLATFORM=vexpress-qemu_armv8a TA_DEV_KIT_DIR=/home/zjchen/code/qemu/optee_os/out/arm/export-ta_arm32 ```
+
+### Log level control
+   ```/mk/config.mk```
