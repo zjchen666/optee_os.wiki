@@ -23,9 +23,7 @@ $ make -f qemu.mk run-only
 (qemu) c
 
 ### QEMU ARM V8
-$ sudo apt install python3-pyelftools  
-$ sudo apt install python3-pip       
-$ sudo apt-get install uuid-dev iasl build-essential python3-dev libssl-dev
+$ sudo apt install python3-pyelftools python3-pip build-essential python3-dev libssl-dev
 $ pip3 install pycryptodomex  
 
 $ repo init -u https://github.com/OP-TEE/manifest.git -m qemu_v8.xml -b master  
