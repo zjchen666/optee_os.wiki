@@ -25,7 +25,8 @@ $ make -f qemu.mk run-only
 ### QEMU ARM V8
 $ sudo apt install python3-pyelftools  
 $ sudo apt install python3-pip  
-$ sudo apt-get install uuid-dev    
+$ sudo apt-get install uuid-dev
+$ sudo apt-get install iasl    
 $ sudo apt-get install build-essential python3-dev  
 $ pip3 install pycryptodomex  
 
