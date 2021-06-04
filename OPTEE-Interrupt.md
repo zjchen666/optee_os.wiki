@@ -30,7 +30,7 @@ HVBAR or VBAR non-secure or VBAR secure for Armv7-A and AArch32.
 * HCR_EL2(FMO/IMO). 
 
 **normal world 的中断路由:**  
-secure interrupts trap to the Monitor that will forward to optee_os. 注意: secure 中断直接monitor的interrupt vector.  
+secure interrupts trap to the Monitor that will forward to optee_os. 注意: secure 中断 直接进入Monitor的interrupt vector.  
 non-secure interrupts to the executing world exception vector.
 
 **secure world 的中断路由:**  
