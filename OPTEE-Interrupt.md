@@ -1,6 +1,7 @@
 ### 1. 中断的类型:
 *   本地及外部中断(Native and foreign interrupts)?
-*   IRQ 和 FIQ.
+*   IRQ 和 FIQ. 区别？
+*   EL3 always 处理 FIQ，No secure 用处理IRQ处理No secure interrupt，S-EL0/1 用IRQ处理secure interrupt，No-secure interrupt可以被S-EL0/1 的FIQ处理或直接被EL3处理
 
 ### 2. 谁来处理中断?
 **secure interrupt**   
