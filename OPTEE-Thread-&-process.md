@@ -3,8 +3,10 @@
    2. opteed_setup()
    3. opteed_init()
    4. opteed_smc_handler() - handle SMC call from OPTEE and normal world.   
-       a. TEESMC_OPTEED_RETURN_ENTRY_DONE register optee_vector_table.    
-       b. recieve the Fast and yield call from normal world.  
+       a. TEESMC_OPTEED_RETURN_ENTRY_DONE register optee_vector_table.  
+       b. TEESMC_OPTEED_RETURN_FIQ_DONE
+       c. TEESMC_OPTEED_RETURN_CALL_DONE
+       d. recieve the Fast and yield call from normal world.  
    5. opteed_sel1_interrupt_handler() - handler for S-EL1 interrupt. enter into optee_fiq_entry() in OPTEE
 
 ## Optee OS Entry Points
