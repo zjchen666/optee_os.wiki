@@ -26,6 +26,7 @@
 
 > > ----> thread_alloc_and_run()(thread.c)  
 > > >  --------> thread_resume(thread_a64.S) 
+> > > > -----> entry_std.c, open_session/close session etc -> tee_ta_manger.c
 
 2. fast call entry(thread_optee_smc_a64.S) - vector_fast_smc_entry
     >> ------> entry_fast.c
