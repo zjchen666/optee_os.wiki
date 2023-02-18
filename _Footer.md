@@ -96,7 +96,7 @@ OPTEE_SMC_CALL_WITH_ARG drives the OP-TEE message protocol
 OPTEE_SMC_GET_SHM_CONFIG lets the driver and OP-TEE agree on which memory range to used for shared memory between Linux and OP-TEE.
 
 The GlobalPlatform TEE Client API [5] is implemented on top of the generic TEE API.
-
+```
 Picture of the relationship between the different components in the OP-TEE architecture:
 
    User space                  Kernel                   Secure world
@@ -118,6 +118,8 @@ Picture of the relationship between the different components in the OP-TEE archi
 |      Generic TEE API        |       |     OP-TEE MSG               |
 |      IOCTL (TEE_IOC_*)      |       |     SMCCC (OPTEE_SMC_CALL_*) |
 +-----------------------------+       +------------------------------+
+
+```
 RPC (Remote Procedure Call) are requests from secure world to kernel driver or tee-supplicant. An RPC is identified by a special range of SMCCC return values from OPTEE_SMC_CALL_WITH_ARG. RPC messages which are intended for the kernel are handled by the kernel driver. Other RPC messages will be forwarded to tee-supplicant without further involvement of the driver, except switching shared memory buffer representation.
 
 ### OP-TEE device enumeration
