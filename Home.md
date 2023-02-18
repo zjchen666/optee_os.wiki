@@ -23,6 +23,13 @@ $ make -f qemu.mk run-only
 (qemu) c
 
 ### QEMU ARM V8
+
+#### ubuntu 18
+ install https://gitlab.freedesktop.org/slirp/libslirp
+ 1. download release 4.2.0
+ 2. meson build
+ 3. sudo ninja -C build install
+
 $ sudo apt install python3-pyelftools python3-pip build-essential python3-dev libssl-dev
 $ pip3 install pycryptodomex  
 
