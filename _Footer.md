@@ -79,7 +79,8 @@ static void __exit client_exit(void)
 
 module_init(client_init);
 module_exit(client_exit);
-OP-TEE driver
+
+### OP-TEE driver
 The OP-TEE driver handles OP-TEE [1] based TEEs. Currently it is only the ARM TrustZone based OP-TEE solution that is supported.
 
 Lowest level of communication with OP-TEE builds on ARM SMC Calling Convention (SMCCC) [2], which is the foundation for OP-TEE’s SMC interface [3] used internally by the driver. Stacked on top of that is OP-TEE Message Protocol [4].
@@ -134,76 +135,3 @@ Synchronous notifications are limited by depending on RPC for delivery, this is 
 An asynchronous notification is delivered via a non-secure edge-triggered interrupt to an interrupt handler registered in the OP-TEE driver. The actual notification value are retrieved with the fast call OPTEE_SMC_GET_ASYNC_NOTIF_VALUE. Note that one interrupt can represent multiple notifications.
 
 One notification value OPTEE_SMC_ASYNC_NOTIF_VALUE_DO_BOTTOM_HALF has a special meaning. When this value is received it means that normal world is supposed to make a yielding call OPTEE_MSG_CMD_DO_BOTTOM_HALF. This call is done from the thread assisting the interrupt handler. This is a building block for OP-TEE OS in secure world to implement the top half and bottom half style of device drivers.
-
-AMD-TEE driver
-The AMD-TEE driver handles the communication with AMD’s TEE environment. The TEE environment is provided by AMD Secure Processor.
-
-The AMD Secure Processor (formerly called Platform Security Processor or PSP) is a dedicated processor that features ARM TrustZone technology, along with a software-based Trusted Execution Environment (TEE) designed to enable third-party Trusted Applications. This feature is currently enabled only for APUs.
-
-The following picture shows a high level overview of AMD-TEE:
-
-                                            |
-   x86                                      |
-                                            |
-User space            (Kernel space)        |    AMD Secure Processor (PSP)
-~~~~~~~~~~            ~~~~~~~~~~~~~~        |    ~~~~~~~~~~~~~~~~~~~~~~~~~~
-                                            |
-+--------+                                  |       +-------------+
-| Client |                                  |       | Trusted     |
-+--------+                                  |       | Application |
-    /\                                      |       +-------------+
-    ||                                      |             /\
-    ||                                      |             ||
-    ||                                      |             \/
-    ||                                      |         +----------+
-    ||                                      |         |   TEE    |
-    ||                                      |         | Internal |
-    \/                                      |         |   API    |
-+---------+           +-----------+---------+         +----------+
-| TEE     |           | TEE       | AMD-TEE |         | AMD-TEE  |
-| Client  |           | subsystem | driver  |         | Trusted  |
-| API     |           |           |         |         |   OS     |
-+---------+-----------+----+------+---------+---------+----------+
-|   Generic TEE API        |      | ASP     |      Mailbox       |
-|   IOCTL (TEE_IOC_*)      |      | driver  | Register Protocol  |
-+--------------------------+      +---------+--------------------+
-At the lowest level (in x86), the AMD Secure Processor (ASP) driver uses the CPU to PSP mailbox register to submit commands to the PSP. The format of the command buffer is opaque to the ASP driver. It’s role is to submit commands to the secure processor and return results to AMD-TEE driver. The interface between AMD-TEE driver and AMD Secure Processor driver can be found in [6].
-
-The AMD-TEE driver packages the command buffer payload for processing in TEE. The command buffer format for the different TEE commands can be found in [7].
-
-The TEE commands supported by AMD-TEE Trusted OS are:
-
-TEE_CMD_ID_LOAD_TA - loads a Trusted Application (TA) binary into
-TEE environment.
-
-TEE_CMD_ID_UNLOAD_TA - unloads TA binary from TEE environment.
-
-TEE_CMD_ID_OPEN_SESSION - opens a session with a loaded TA.
-
-TEE_CMD_ID_CLOSE_SESSION - closes session with loaded TA
-
-TEE_CMD_ID_INVOKE_CMD - invokes a command with loaded TA
-
-TEE_CMD_ID_MAP_SHARED_MEM - maps shared memory
-
-TEE_CMD_ID_UNMAP_SHARED_MEM - unmaps shared memory
-
-AMD-TEE Trusted OS is the firmware running on AMD Secure Processor.
-
-The AMD-TEE driver registers itself with TEE subsystem and implements the following driver function callbacks:
-
-get_version - returns the driver implementation id and capability.
-
-open - sets up the driver context data structure.
-
-release - frees up driver resources.
-
-open_session - loads the TA binary and opens session with loaded TA.
-
-close_session - closes session with loaded TA and unloads it.
-
-invoke_func - invokes a command with loaded TA.
-
-cancel_req driver callback is not supported by AMD-TEE.
-
-The GlobalPlatform TEE Client API [5] can be used by the user space (client) to talk to AMD’s TEE. AMD’s TEE provides a secure environment for loading, opening a session, invoking commands and closing session with TA.
