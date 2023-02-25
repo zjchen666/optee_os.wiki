@@ -47,6 +47,12 @@ $ make -f qemu_v8.mk run-only
 ### Build Optee OS
 ``` $ make optee-os ```
 
+### Build Linux Kernel
+``` 
+    $ make linux-clean 
+    $ make linux 
+```
+
 ### Build CA
     cd ca folder.
 ``` make  CROSS_COMPILE=arm-linux-gnueabi- PLATFORM=vexpress-qemu_armv8a  TEEC_EXPORT=/home/zjchen/code/qemu/optee_client/out/export/usr  --no-builtin-variables ```
