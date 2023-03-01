@@ -53,13 +53,30 @@ $ make -f qemu_v8.mk run-only
     $ make linux 
 ```
 
-### Build CA
+### Build CA Arm32
     cd ca folder.
 ``` make  CROSS_COMPILE=arm-linux-gnueabi- PLATFORM=vexpress-qemu_armv8a  TEEC_EXPORT=/home/zjchen/code/qemu/optee_client/out/export/usr  --no-builtin-variables ```
 
-### Build TA
+### Build TA Arm32
     cd ta folder  
 ``` make  CROSS_COMPILE=arm-linux-gnueabi- PLATFORM=vexpress-qemu_armv8a TA_DEV_KIT_DIR=/home/zjchen/code/qemu/optee_os/out/arm/export-ta_arm32 ```
 
+### Build TA/CA ARM 64
+```
+# toolchain
+export PATH=$PATH:$HOME/dev/toolchains/aarch32/bin:$HOME/dev/toolchains/aarch64/bin
+```
+```
+# Build Client Lib
+$ cd ./optee_client
+$ cmake -DCMAKE_C_COMPILER=aarch64-linux-gnu-gcc -DCMAKE_INSTALL_PREFIX=./output/optee_client  ..
+$ make 
+$ make install 
+```
+
+```
+# Build CA
+make  CROSS_COMPILE=aarch64-linux-gnu-  TEEC_EXPORT=/home/zj/dev/optee_client/build/output/optee_client  --no-builtin-variables
+```
 ### Log level control
    ```/mk/config.mk```
