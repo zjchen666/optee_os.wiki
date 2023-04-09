@@ -61,6 +61,13 @@ $ make -f qemu_v8.mk run-only
     cd ta folder  
 ``` make  CROSS_COMPILE=arm-linux-gnueabi- PLATFORM=vexpress-qemu_armv8a TA_DEV_KIT_DIR=/home/zjchen/code/qemu/optee_os/out/arm/export-ta_arm32 ```
 
+### file sharing
+```
+sudo apt-get install libattr1-dev libcap-dev
+```
+$ make QEMU_VIRTFS_ENABLE=y QEMU_USERNET_ENABLE=y
+
+
 ### Build TA/CA ARM 64
 ```
 # toolchain
