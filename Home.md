@@ -65,6 +65,10 @@ $ make -f qemu_v8.mk run-only
 ```
  sudo apt-get install libattr1-dev libcap-ng-dev
  make QEMU_VIRTFS_ENABLE=y QEMU_USERNET_ENABLE=y
+
+ // after booting:
+ mkdir -p /mnt/host
+ mount -t 9p -o trans=virtio host /mnt/host
 ```
 
 ### Build TA/CA ARM 64
