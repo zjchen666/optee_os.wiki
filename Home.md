@@ -85,8 +85,9 @@ $ make install
 ```
 
 ```
-# Build CA
-make  CROSS_COMPILE=aarch64-linux-gnu-  TEEC_EXPORT=/home/zj/dev/optee_client/build/output/optee_client  --no-builtin-variables
+# Build CA & TA
+export TA_DEV_KIT_DIR=/home/zjchen/dev/optee_os/out/arm/export-ta_arm64
+make  CROSS_COMPILE=aarch64-linux-gnu-  TEEC_EXPORT=/home/zjchen/dev/optee_client/output/optee_client  --no-builtin-variables
 ```
 ### Log level control
    ```/mk/config.mk```
