@@ -64,7 +64,7 @@ $ make -f qemu_v8.mk run-only
 ### file sharing
 ```
  sudo apt-get install libattr1-dev libcap-ng-dev
- make QEMU_VIRTFS_ENABLE=y QEMU_USERNET_ENABLE=y
+ make QEMU_VIRTFS_ENABLE=y QEMU_USERNET_ENABLE=y QEMU_VIRTFS_HOST_DIR="HOST_SHARE_FOLDER"
 
  // after booting:
  mkdir -p /mnt/host
