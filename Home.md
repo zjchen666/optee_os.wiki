@@ -67,6 +67,9 @@ $ make -f qemu_v8.mk run-only
  make QEMU_VIRTFS_ENABLE=y QEMU_USERNET_ENABLE=y QEMU_VIRTFS_HOST_DIR="HOST_SHARE_FOLDER"
 
  // after booting:
+  //in common.mk 
+  add QEMU_VIRTFS_ENABLE ?= y
+
  mkdir -p /mnt/host
  mount -t 9p -o trans=virtio host /mnt/host
 ```
