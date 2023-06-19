@@ -92,5 +92,11 @@ $ make install
 export TA_DEV_KIT_DIR=/home/zjchen/dev/optee_os/out/arm/export-ta_arm64
 make  CROSS_COMPILE=aarch64-linux-gnu-  TEEC_EXPORT=/home/zjchen/dev/optee_client/output/optee_client  --no-builtin-variables
 ```
+
+# TA file default location
+```
+   lib/optee_artmz
+```
+
 ### Log level control
    ```/mk/config.mk```
