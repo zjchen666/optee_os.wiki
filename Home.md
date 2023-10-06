@@ -45,7 +45,10 @@ $ make -f qemu_v8.mk run-only
 ``` $ make arm-tf DEBUG=1 ```
 
 ### Build Optee OS
-``` $ make optee-os ```
+``` 
+$ make optee-os 
+$ make qemu 
+```
 
 ### Build Linux Kernel
 ``` 
