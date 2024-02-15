@@ -34,6 +34,7 @@ $ sudo apt install python3-pyelftools python3-pip build-essential python3-dev li
 $ pip3 install pycryptodomex  
 
 $ repo init -u https://github.com/OP-TEE/manifest.git -m qemu_v8.xml -b master  
+$ repo init -u https://github.com/OP-TEE/manifest.git -m qemu_v8.xml -b ref/tags/3.22.0
 $ repo sync  
 $ cd build  
 $ make toolchains -j3  
