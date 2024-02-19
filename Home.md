@@ -104,3 +104,12 @@ make  CROSS_COMPILE=aarch64-linux-gnu-  TEEC_EXPORT=/home/zjchen/dev/optee_clien
 
 ### Log level control
    ```/mk/config.mk```
+
+# TA memory leak detect
+```
+1. rebuild opteeos 
+make CFG_TEE_TA_MALLOC_DEBUG=y CFG_TEE_TA_LOG_LEVEL=3
+2. update libutils
+3. in TA add mdbg_check()
+4 rebuild TA
+```
