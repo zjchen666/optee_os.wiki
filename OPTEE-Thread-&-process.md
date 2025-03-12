@@ -49,6 +49,8 @@
 ## Create/resume Thread
 ## Thread Context
 ## TA loading
+## Concurrency:
+   Multi session or Multi TAs can be executed simultaneously https://github.com/OP-TEE/optee_os/issues/5983
 ## 系统调用 
 **Where?** 
  >  user_ta_handle_svc(core/arch/arm/tee/arch_svc.c)  
